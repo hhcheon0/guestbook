@@ -133,6 +133,7 @@ export default function Home() {
       // Fetch user's likes
       const { data: likesData, error: likesError } = await supabase
         .from('post_likes')
+        .select('*')
         .eq('user_id', userId);
 
       if (likesError) throw likesError;
